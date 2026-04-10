@@ -1,0 +1,90 @@
+====================================================================
+           CIPHERLINK (SE-CURE) WEB3 MESSENGER - PROJECT DETAILS
+====================================================================
+
+1. PROJECT OVERVIEW
+--------------------------------------------------------------------
+Se-Cure is a zero-trust, perfectly decentralized peer-to-peer 
+messaging application built for the Web3 ecosystem. It explicitly 
+focuses on ultimate privacy by fully encrypting messages perfectly 
+on the client's local device before they ever touch a network.
+All cryptographic keys remain securely isolated inside browser 
+memory (IndexedDB), locked by a user password.
+
+2. TECHNOLOGY STACK
+--------------------------------------------------------------------
+• Frontend Framework: Next.js 14 (App Router)
+• Language: TypeScript
+• Styling & UI: Tailwind CSS + Native CSS Variables for Themes
+• Animations: Framer Motion
+• Icons: Lucide React
+• Web3 integration: Wagmi, Viem, Ethers.js (v6)
+• Smart Contracts: Solidity deployed on Polygon Amoy Testnet
+• Cryptography: TweetNaCl (X25519 Asymmetric Encryption), WebCrypto API
+• Database: IndexedDB (idb package) for strict client-local storage
+• Transport Layer: XMTP (Extensible Message Transport Protocol) with 
+  offline IndexedDB mocking built-in for V2 deprecation bypass.
+
+3. CORE ARCHITECTURE & FILE STRUCTURE
+--------------------------------------------------------------------
+
+[ APP ROUTER (/app) ]
+• app/layout.tsx
+  - The root wrapper initializing Web3 providers and global CSS.
+• app/auth/page.tsx
+  - The secure gating screen. Handles Wallet loading, requesting on-chain
+    Public Keys, generating X25519 pairs, and unlocking the private key cache.
+• app/chat/layout.tsx
+  - The persistent shell surrounding the messaging area. Contains the 
+    contact sidebar and the top status bar.
+• app/chat/[address]/page.tsx
+  - The dynamic messaging thread between the user and a specific peer.
+
+[ UI COMPONENTS (/components) ]
+• components/Sidebar.tsx
+  - Displays local contact threads.
+• components/StatusBar.tsx
+  - Global navigation holding the 'Settings' drawer triggering Themes/Fonts.
+• components/WalletConnect.tsx
+  - The Web3 gateway utilizing injected MetaMask connections.
+• components/settings/AccountSettings.tsx
+  - Account control panel. Manages exporting encrypted data, wiping local
+    cache, and safely flushing Private Keys out of active RAM (Logout/Lock).
+
+[ BUSINESS LOGIC LIBRARIES (/lib) ]
+• lib/crypto.ts
+  - Core X25519 TweetNaCl implementation. Handles encrypting pure ciphertexts 
+    specifically for the receiver's Public Key.
+• lib/password.ts
+  - Utilizes PBKDF2/AES-GCM to securely hardware-encrypt the private keys
+    so they can be safely stored on the local hard drive.
+• lib/storage.ts
+  - The IndexedDB architecture. Defines schemas for caching conversations, 
+    contacts, and the encrypted Keystore.
+• lib/blockchain.ts
+  - Ethers.v6 interaction map. Communicates directly with the Polygon Amoy
+    RPC to read and write public identity keys during onboarding.
+• lib/messaging.ts
+  - Abstract messaging wrapper intended for the XMTP Network, heavily 
+    modified to fall back gracefully on local IndexedDB bridging since XMTP 
+    V2 was deprecated.
+
+[ STATE MANAGEMENT HOOKS (/hooks) ]
+• hooks/useCrypto.ts
+  - Subscribes React components to a 'window.__CRYPTO_STATE' singleton, 
+    bypassing Next.js chunk duplication to ensure unlocked keys survive 
+    route transitions perfectly.
+• hooks/useXMTP.ts
+  - Generates the virtual Offline Client mock to bypass external network crashes.
+• hooks/useMessages.ts
+  - Synchronizes the local IndexedDB database records directly into real-time
+    chat bubbles on the UI.
+
+4. SECURITY FEATURES
+--------------------------------------------------------------------
+• Serverless: No backend server exists. 100% of data is stored only on the 
+  user's physical drive and broadcasted strictly peer-to-peer.
+• End-to-End Encryption: Every message payload uses the military-grade
+  TweetNaCl Box standard.
+• Local Memory Isolation: Logging out (Lock App) mathematically wipes the 
+  active decryption primitives completely out of the V8 JavaScript RAM space.

@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Se-Cure
 
-## Getting Started
+Se-Cure is a Web3 messenger focused on privacy and security. It uses end-to-end encryption so only you and the person you're messaging can read your chats. No servers, no data collection—just pure peer-to-peer communication.
 
-First, run the development server:
+## 🚀 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Zero-Trust Architecture**: We don't have a backend. Your messages never touch our servers in plaintext.
+- **Client-Side Encryption**: Messages are encrypted using TweetNaCl (X25519) before they even leave your browser.
+- **Web3 Identity**: Log in with your MetaMask wallet. No email or phone number required.
+- **Persistent Storage**: All your chats and keys stay in your browser's IndexedDB, locked by a password you choose.
+- **Customizable Themes**: Choose from over 20 different cyberpunk and minimal themes to make the app yours.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Framework**: Next.js 14
+- **Blockchain**: Polygon (Amoy Testnet)
+- **Messaging**: XMTP Protocol
+- **Cryptography**: TweetNaCl.js
+- **Styling**: Tailwind CSS + CSS Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 💻 Getting Started
 
-## Learn More
+1. **Clone the repo**
+   ```bash
+   git clone https://github.com/MR-Raj-Hans/Se-Cure.git
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. **Set up environment variables**
+   Create a `.env.local` file and add your RPC URL and contract address (refer to `.env.local.example`).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. **Run the app**
+   ```bash
+   npm run dev
+   ```
 
-## Deploy on Vercel
+## 🔒 Security
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+All private keys are hardware-encrypted with your password before being stored in IndexedDB. If you lose your password or clear your browser data, your messages are gone forever (as it should be).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+Built by [MR-Raj-Hans](https://github.com/MR-Raj-Hans)

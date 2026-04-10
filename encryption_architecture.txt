@@ -1,0 +1,80 @@
+====================================================================
+      CIPHERLINK SECURE ENCRYPTION & NETWORKING ARCHITECTURE
+====================================================================
+
+This document explains exactly how messages are mathematically
+secured, routed, and delivered between users in the CipherLink Web3
+Messenger ecosystem.
+
+--------------------------------------------------------------------
+1. ENCRYPTION TECHNOLOGY & INITIALIZATION
+--------------------------------------------------------------------
+Tech Used: TweetNaCl (NaCl cryptographic library) 
+Methodology: X25519 Elliptic Curve Cryptography
+
+A. Identity Generation:
+Unlike traditional Web2 centralized servers (like WhatsApp) providing
+your keys, this application generates your encryption keys entirely
+offline exactly inside your browser's private V8 memory.
+- When you first register, the app generates an X25519 asymmetric 
+  keypair (one Private Key, one Public Key).
+- Your Private Key NEVER touches the internet. It is wrapped in AES-GCM
+  using your password and stored locally on your hard-drive (IndexedDB).
+
+B. Public Blockchain Directory:
+Because there is no central database to ask "What is Bob's key?", the
+app uses the blockchain as a phonebook. 
+- The app uploads your specific X25519 Public Key to a Smart Contract
+  deployed permanently on the Polygon Amoy Blockchain Network. 
+- Your keys are publicly linked to your MetaMask Wallet Address.
+
+--------------------------------------------------------------------
+2. HOW MESSAGES ARE ENCRYPTED (ECDH Key Exchange)
+--------------------------------------------------------------------
+Tech Used: Elliptic-Curve Diffie-Hellman (ECDH)
+
+When User A (Alice) wants to message User B (Bob):
+1. The app queries the Polygon Smart Contract to find Bob's Public Key.
+2. Before the message even leaves the text box, TweetNaCl securely mixes 
+   Alice's PRIVATE Key with Bob's PUBLIC Key to mathematically derive a 
+   uniquely shared "Secret Key".
+3. The message is encrypted completely into random ciphertext using this 
+   new secret key alongside a secure random nonce.
+4. Because the shared "Secret Key" can ONLY be reproduced if someone 
+   possesses Bob's Private Key, NO ONE else on the planet (not interceptors, 
+   not server operators) can decrypt the ciphertext.
+
+--------------------------------------------------------------------
+3. HOW USERS ARE CONNECTED TO EACH OTHER
+--------------------------------------------------------------------
+Tech Used: XMTP (Extensible Message Transport Protocol)
+Architecture: Decentralized P2P Relay Node Network
+
+A. Network Transport:
+This application does not use HTTP WebSockets connecting to a centralized 
+server. Instead, it utilizes XMTP routing nodes. When Alice hits send:
+- The encrypted payload ciphertext is submitted to the closest XMTP Relay Node.
+- XMTP operates like an off-chain mesh network. The nodes simply hold the
+  encrypted envelope temporarily.
+
+B. Receiving & Delivery:
+- Bob's browser silently reaches out to the XMTP network.
+- Bob queries his designated "Inbox" on the relay nodes.
+- Bob downloads the encrypted ciphertext payloads. The XMTP node throws them away.
+- Bob's machine then applies his hardware Private Key with Alice's Public Key to
+  reverse the math and perfectly decrypt the plaintext message!
+
+(Note regarding Mock Environments):
+Because the XMTP V2 relay nodes used for this SDK are currently globally 
+deprecated for the V3 transition, this specific application implements an 
+Automatic Offline Interceptor. Rather than relaying the ciphertext globally, 
+it natively reroutes the deeply encrypted ciphertext directly over localhost 
+into your browser's underlying IndexedDB cache to allow seamless UI testing!
+
+--------------------------------------------------------------------
+4. SUMMARY OF P2P SECURITY
+--------------------------------------------------------------------
+- Zero Server Reading: No server exists that could possibly read the messages.
+- Total Ephemerality: Keys exist securely only inside client memory.
+- Password Resiliency: Deleting the cache permanently requires the user to 
+  bring a raw Wallet signature or matching Password to reinitiate the decryption.

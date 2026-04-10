@@ -1,27 +1,275 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&family=Outfit:wght@400;600;700&family=Playfair+Display:wght@400;700&family=Lato:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Raleway:wght@400;600;700&family=Open+Sans:wght@400;600&family=Unbounded:wght@400;700&family=Nunito:wght@400;600;700&family=Cormorant+Garamond:wght@400;600;700&family=Jost:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-base:        #0a0a0f;
+  --bg-surface:     #111118;
+  --bg-glass:       rgba(17, 17, 24, 0.7);
+  --accent-1:       #7c5cfc;
+  --accent-1-glow:  rgba(124, 92, 252, 0.4);
+  --accent-1-subtle:rgba(124, 92, 252, 0.08);
+  --accent-1-border:rgba(124, 92, 252, 0.3);
+  --accent-2:       #00e5c3;
+  --accent-2-glow:  rgba(0, 229, 195, 0.4);
+  --accent-3:       #ff5fa0;
+  --accent-3-glow:  rgba(255, 95, 160, 0.4);
+  --text-primary:   #e8e6ff;
+  --text-muted:     #8885aa;
+  --border-glow:    rgba(124, 92, 252, 0.3);
+  --border-subtle:  rgba(255, 255, 255, 0.06);
+  --radius-card:    16px;
+  --radius-input:   12px;
+  --radius-pill:    100px;
+  /* Theme engine additions */
+  --bubble-sent:         linear-gradient(135deg,#7c5cfc,#9b7dff);
+  --bubble-sent-text:    #ffffff;
+  --bubble-received:     #1a1a26;
+  --bubble-received-text: #e8e6ff;
+  --bubble-radius:       18px 18px 4px 18px;
+  --bubble-ghost:        0;
+  --font-size-base:      15px;
+  --font-display:        'Syne', system-ui, sans-serif;
+  --font-body:           'DM Sans', system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  background-image: 
+    radial-gradient(ellipse at 20% 20%, rgba(124, 92, 252, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(0, 229, 195, 0.04) 0%, transparent 60%);
+  background-attachment: fixed;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+/* ───── Custom Scrollbar ───── */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
 }
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 92, 252, 0.4);
+  border-radius: 100px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 92, 252, 0.7);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(124, 92, 252, 0.4) transparent;
+}
+
+/* ───── Glassmorphism Panel ───── */
+.glass-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-card);
+}
+
+/* ───── Gradient Text ───── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent-1), #9b7dff, var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ───── Gradient Button ───── */
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-1), #9b7dff);
+  border: none;
+  box-shadow: 0 0 20px var(--accent-1-glow);
+  border-radius: var(--radius-pill);
+  color: white;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 32px var(--accent-1-glow);
+  filter: brightness(1.1);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ───── Glass Input ───── */
+.glass-input {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-input);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+  outline: none;
+}
+
+.glass-input:focus {
+  border-color: var(--accent-1);
+  box-shadow: 0 0 0 3px rgba(124, 92, 252, 0.15);
+}
+
+.glass-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* ───── Online Dot ───── */
+.online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-2);
+  box-shadow: 0 0 8px var(--accent-2);
+  flex-shrink: 0;
+}
+
+/* ───── Badge ───── */
+.unread-badge {
+  background: var(--accent-3);
+  color: white;
+  border-radius: var(--radius-pill);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* ───── Typography ───── */
+.font-display {
+  font-family: 'Syne', system-ui, sans-serif;
+}
+
+.font-body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: 'Space Mono', monospace;
+}
+
+/* ───── Active Chat Row ───── */
+.chat-row-active {
+  border-left: 2px solid var(--accent-1);
+  background: var(--accent-1-subtle);
+}
+
+/* ───── Animations ───── */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ───── Network Badge ───── */
+.network-badge {
+  background: rgba(0, 229, 195, 0.1);
+  border: 1px solid rgba(0, 229, 195, 0.3);
+  color: var(--accent-2);
+  border-radius: var(--radius-pill);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  padding: 3px 10px;
+}
+
+/* ───── Rounded Input Utility ───── */
+.rounded-input {
+  border-radius: var(--radius-input);
+}
+
+.rounded-pill {
+  border-radius: var(--radius-pill);
+}
+
+/* ───── Wallpaper Patterns ───── */
+[data-wallpaper="grid"] {
+  background-image:
+    linear-gradient(rgba(124, 92, 252, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 92, 252, 0.05) 1px, transparent 1px) !important;
+  background-size: 24px 24px !important;
+}
+
+[data-wallpaper="dots"] {
+  background-image: radial-gradient(circle, rgba(124, 92, 252, 0.18) 1px, transparent 1px) !important;
+  background-size: 18px 18px !important;
+}
+
+[data-wallpaper="diagonal"] {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(124, 92, 252, 0.04) 0px,
+    rgba(124, 92, 252, 0.04) 1px,
+    transparent 1px,
+    transparent 10px
+  ) !important;
+}
+
+/* ───── Light theme overrides ───── */
+html.light body {
+  background-image: none;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+html.light * {
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
+
+/* ───── Bubble style from CSS var ───── */
+.chat-bubble-sent {
+  border-radius: var(--bubble-radius, 18px 18px 4px 18px);
+}
+
+.chat-bubble-received {
+  border-radius: 4px 18px 18px 18px;
+}
+
